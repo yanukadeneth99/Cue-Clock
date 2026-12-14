@@ -5,10 +5,51 @@ name: Delete a cue
     file: common/first-run.yaml
     env:
       SHOT: delete-cue-01-first-run
+# The cue must be later today, or the app shows it as passed and the delete button on the big card is not there.
+- runScript: common/plan-later-today-cue.js
+# Just before Berlin midnight, wait about 7 minutes for the new day (waiting for something that never shows), then plan again.
 - runFlow:
-    file: common/add-named-cue.yaml
-    env:
-      CUE_NAME: "Cue To Delete"
+    when:
+      true: ${output.waitForMidnight}
+    commands:
+      - extendedWaitUntil:
+          visible:
+            id: "wait-for-berlin-midnight"
+          timeout: 420000
+          optional: true
+      - runScript: common/plan-later-today-cue.js
+- tapOn:
+    id: "add-cue-button"
+# The phone time picker opens by itself for a new cue, accept its time.
+- tapOn:
+    text: "OK"
+    optional: true
+- runFlow:
+    when:
+      true: ${output.hourUp}
+    commands:
+      - tapOn:
+          id: "target-time-hour-up"
+- runFlow:
+    when:
+      true: ${output.minuteDown}
+    commands:
+      - tapOn:
+          id: "target-time-minute-down"
+- scrollUntilVisible:
+    element:
+      id: "cue-name-input"
+    speed: 90
+    timeout: 60000
+- tapOn:
+    id: "cue-name-input"
+- inputText: "Cue To Delete"
+- hideKeyboard
+- tapOn:
+    id: "cue-save"
+- extendedWaitUntil:
+    visible: "Cue To Delete"
+    timeout: 10000
 - tapOn:
     id: "cue-delete"
 # The app asks before deleting.
