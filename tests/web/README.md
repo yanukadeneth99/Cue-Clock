@@ -23,6 +23,7 @@ Each one is the web version of the Maestro flow with the same name in `tests/mae
 - `second-zone.spec.ts`: change the second clock to Tokyo and check it shows.
 - `cue-passes.spec.ts`: add a cue about 2 minutes ahead with the arrows, wait for it to pass, and check it moves to the "PASSED" strip. It takes up to 3 minutes.
 - `midnight-cue.spec.ts`: set the browser clock to 22:30 Berlin, add a cue for 00:30, and check it stays a full card with its delete button, not a "PASSED" strip. Web only, as Maestro cannot set the phone's clock.
+- `midnight-cue.spec.ts` (second test): add a cue for 22:00 at 21:30, move the clock past it, check that renaming keeps it "PASSED", that moving its time to 21:45 makes it a full card again, and that it stays a full card after a reload.
 
 Screenshots are saved in `tests/web/test-results/`, with names like `edit-cue-02-modal-open.png`.
 

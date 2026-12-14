@@ -25,6 +25,8 @@ Cue Clock is a clock app for broadcast staff. It shows two time zone clocks at t
 - `second-zone-02-modal-open`: the zone picker with a search box containing "Asia/Tok" and a Tokyo row in the list.
 - `add-cue-03-done`, `edit-cue-03-done`, `cue-buffer-03-done`, `cue-passes-03-counting`: the home screen with one "Up Next" card showing the cue name, a large countdown, and a Target / City row. Names used: "Maestro Test Cue" or "Playwright Test Cue", "Renamed Cue", "Buffer Cue", "Passing Cue". The buffer card also shows "Buffer −01:00".
 - `midnight-cue-03-counting`: the home screen with one "Up Next" card for "Midnight Cue" counting down about 2 hours, with its delete button. There is no "PASSED" strip. The clocks show about 22:30 in Berlin.
+- `midnight-edit-02-passed`, `midnight-edit-03-renamed`: a small dimmed "PASSED" strip with "Evening Cue" (02) or "Renamed Evening Cue" (03) and target 22:00. The clocks show about 22:01 in Berlin.
+- `midnight-edit-04-counting`, `midnight-edit-05-after-reload`: one "Up Next" card for "Renamed Evening Cue" with target 21:45, counting down almost 24 hours, with its delete button. There is no "PASSED" strip.
 - `delete-cue-03-done`: the home screen with no cues.
 - `settings-03-done`: the two clocks show AM or PM and no seconds.
 - `second-zone-03-done`: the second clock card shows Tokyo instead of Colombo.
