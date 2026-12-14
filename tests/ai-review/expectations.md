@@ -18,11 +18,13 @@ Cue Clock is a clock app for broadcast staff. It shows two time zone clocks at t
 - `*-01-first-run`: the home screen after first-run dialogs were closed. Header "Cue Clock" with icon buttons, two clock cards side by side (default Berlin and Colombo), no cues yet. On Android a wide blue "add cue" button sits at the bottom; on web a round blue "+" sits in the header. No dialog is open.
 - `add-cue-02-modal-open`, `cue-buffer-02-modal-open`, `cue-passes-02-modal-open`: the "Add a cue" form is open with Target time, Zone, Buffer, Alert before and Name fields, and an "Add cue" button.
 - `cue-buffer-02-modal-open`: the Buffer field shows 01:00.
+- `midnight-cue-02-modal-open`: the "Add a cue" form with Target time 00:30 (12:30 AM in 12-hour mode) and the name "Midnight Cue".
 - `edit-cue-02-modal-open`: the "Edit cue" form is open with a Delete button and a "Save changes" button. The keyboard may be open on Android; the name field must not be hidden under it.
 - `delete-cue-02-confirm`: a small "Delete cue?" dialog with Cancel and a red Delete button.
 - `settings-02-modal-open`: the Settings sheet with "24-hour clock" and "Show seconds" both switched off.
 - `second-zone-02-modal-open`: the zone picker with a search box containing "Asia/Tok" and a Tokyo row in the list.
 - `add-cue-03-done`, `edit-cue-03-done`, `cue-buffer-03-done`, `cue-passes-03-counting`: the home screen with one "Up Next" card showing the cue name, a large countdown, and a Target / City row. Names used: "Maestro Test Cue" or "Playwright Test Cue", "Renamed Cue", "Buffer Cue", "Passing Cue". The buffer card also shows "Buffer −01:00".
+- `midnight-cue-03-counting`: the home screen with one "Up Next" card for "Midnight Cue" counting down about 2 hours, with its delete button. There is no "PASSED" strip. The clocks show about 22:30 in Berlin.
 - `delete-cue-03-done`: the home screen with no cues.
 - `settings-03-done`: the two clocks show AM or PM and no seconds.
 - `second-zone-03-done`: the second clock card shows Tokyo instead of Colombo.
