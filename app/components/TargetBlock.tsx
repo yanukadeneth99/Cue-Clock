@@ -13,4 +13,6 @@ export interface TargetBlockType {
   notificationId?: string | null;
   /** Number of times the current alert has been snoozed (reset to 0 on dismiss). */
   snoozeCount?: number;
+  /** When the cue's time, zone or buffer was last set (ms). Fire times before this do not count as passed. Old cues have none. */
+  timeSetAtMs?: number;
 }

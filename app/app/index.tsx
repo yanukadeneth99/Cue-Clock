@@ -467,6 +467,8 @@ export default function HomeScreen() {
       const cd = computeCountdown(now, tz, { h: b.targetHour, m: b.targetMinute }, deductSec);
       const mostRecentFireMs = nowMs - (86400 - cd.total) * 1000;
       if (mostRecentFireMs >= z1MidnightMs && mostRecentFireMs <= nowMs) {
+        // A fire time from before the cue's time was set never happened for this cue (e.g. 00:30 set at 22:30 means tonight), so it is not passed.
+        if (b.timeSetAtMs != null && mostRecentFireMs < b.timeSetAtMs) continue;
         if (dismissedFireMs[b.id] === mostRecentFireMs) continue;
         out[b.id] = mostRecentFireMs;
       }
@@ -999,6 +1001,8 @@ export default function HomeScreen() {
               // so the first render after rehydrate doesn't see `undefined` before
               // the 1s tick recomputes it (crashed TargetBlock.split on resume).
               countdown: b.countdown ?? "00:00",
+              // Keep only a real number, so a broken value cannot hide a cue.
+              timeSetAtMs: Number.isFinite(b.timeSetAtMs) ? b.timeSetAtMs : undefined,
             }))
           );
           const maxId = parsed.reduce((max, b) => Math.max(max, b.id), 0);
@@ -2307,6 +2311,14 @@ export default function HomeScreen() {
                   : editingBlock.name.length > 0
                   ? editingBlock.name
                   : `Target #${editingBlock.id}`;
+              // Did the time, zone or buffer change? Only then is the cue's "time set" moment updated.
+              const savedAtMs = Date.now();
+              const timeChanged =
+                patch.targetHour !== editingBlock.targetHour ||
+                patch.targetMinute !== editingBlock.targetMinute ||
+                patch.targetZone !== editingBlock.targetZone ||
+                patch.deductMinute !== editingBlock.deductMinute ||
+                patch.deductSecond !== editingBlock.deductSecond;
               // Edit: merge patch into the existing block, reschedule via the
               // standard handlers so alarm + notification side-effects fire.
               setTargetBlocks((blocks) =>
@@ -2324,6 +2336,8 @@ export default function HomeScreen() {
                         // Reset firing state so the new alert can fire fresh.
                         alertFired: false,
                         snoozeCount: 0,
+                        // Remember when the time was changed, so a time earlier today is read as the next one, not as passed.
+                        timeSetAtMs: timeChanged ? savedAtMs : b.timeSetAtMs,
                       }
                     : b,
                 ),
@@ -2356,6 +2370,8 @@ export default function HomeScreen() {
                   countdown: "00:00:00",
                   alertFired: false,
                   snoozeCount: 0,
+                  // Remember when the cue was made, so a time earlier today is read as the next one, not as passed.
+                  timeSetAtMs: Date.now(),
                 },
               ]);
               if (patch.alertMinutesBefore != null) {
